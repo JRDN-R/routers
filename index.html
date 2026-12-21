@@ -3414,7 +3414,10 @@
                 asText(data.tms),
               wingAliases
             };
-          });
+          }).filter(record =>
+            record.data.hidden !== true &&
+            record.data.deleted !== true
+          );
         const parent =
           rawDocuments.map(
             (_, index) => index
@@ -4667,7 +4670,7 @@
         }
         if (code === 'lookup-empty') {
           return (
-            'The aircraft list loaded, but no records containing a SEQ, wing serial number, BuNo, or tail number were found.'
+            'No visible aircraft or wing records have a SEQ, wing serial number, BuNo, or tail number.'
           );
         }
         if (
